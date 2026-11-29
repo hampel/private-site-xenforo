@@ -62,7 +62,7 @@ The home message is not one. The add-on does not require the other: an event not
 never fired, so add nothing to `addon.json` `require`. **Adding, renaming or removing an option
 means revisiting the list in the same commit.**
 
-## No CLI commands and no test suite, deliberately
+## No CLI commands, no test suite and no PHPStan, deliberately
 
 **The add-on has no `private-site:config` or `private-site:validate` command, because it has
 nothing to say that XenForo does not already show.** Its one option is a message printed on the
@@ -76,8 +76,16 @@ matches is a fact about a XenForo release, not about this code, and `TESTING.md`
 for it. The one thing a suite would guard is the secrets declaration going stale, and the rule in
 the section above covers that for a single option.
 
-**Either decision is reopened by the add-on gaining what it lacks today:** a second option or a
-`config.php` key, a cron entry or job, anything that calls out, or code with branches in it.
+**It has no PHPStan, because there are a few lines of PHP and something already runs them.**
+`Listener::adminApiRedaction()` is a single assignment, and `Setup::postUpgrade()` is one version
+check, which the upgrade test run for every release takes down both branches, on 2.2 and on 2.3.
+Adopting `hampel/xenforo-phpstan` would make it the add-on's whole Composer setup — a
+`composer.json`, a lock to update at every release, a `vendor/` and more `build.json` exclusions —
+to analyse those lines.
+
+**Each decision is reopened by the add-on gaining what it lacks today:** a second option or a
+`config.php` key, a cron entry or job, anything that calls out, or code with branches in it. A
+second class is also enough to reopen the PHPStan one.
 
 ## Commands
 
